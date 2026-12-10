@@ -11,7 +11,7 @@ format:
     transition: fade
     center: false
     title-slide-attributes:
-      data-background-color: "#193a30"
+      data-background-color: "#0f6027"
 ---
 
 ## What I wanted to know
@@ -55,7 +55,7 @@ Employee ratings had the strongest positive association with overall ratings. Of
 - Review where delays happen in loan processing.
 - Test whether these patterns hold in a new sample.
 
-A one-time survey can identify associations. Follow-up research can test whether service changes improve ratings.
+I’d repeat the survey after any changes to see whether members gave the service better ratings.
 
 [Back to the portfolio and report](case-study.html)
 

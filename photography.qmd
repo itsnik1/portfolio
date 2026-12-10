@@ -4,7 +4,7 @@ description: "Photography by Nikolas Sahami, including product work, an eclipse,
 page-layout: full
 ---
 
-I photograph the products I design, including the Sirius Travel deck. I also take my camera on trips and around Boulder. These collections bring together the studio work and the photos I take when I’m out with my camera.
+The playing cards were mine to design, so I got to decide how to photograph them, too. The rest of my photos here come from eclipse travel and time spent around Boulder.
 
 :::: {.work-grid .photo-grid}
 

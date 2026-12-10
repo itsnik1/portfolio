@@ -21,7 +21,7 @@ I designed this deck for Sirius Travel’s merchandise collection and photograph
 
 ## Tour shirts
 
-For the 2026 eclipse tours, I designed shirts for Iceland and Mallorca. On the Iceland shirt, I used Reykjavík’s Hallgrímskirkja on the back. One of my favorite photos from the trip shows the shirt and the actual church in the same frame.
+For the 2026 eclipse tours, I designed shirts for Iceland and Mallorca. On the Iceland shirt, I used Reykjavík’s Hallgrímskirkja on the back. In the Reykjavík photo you can see the church twice, once on the shirt and again at the end of the street.
 
 ```{=html}
 <div class="proofs shirts">

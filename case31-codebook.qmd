@@ -3,7 +3,7 @@ title: "Credit Union Survey Codebook"
 description: "Variable definitions and recoding rules used in the Employees Federal Credit Union Case 31 analysis."
 ---
 
-The codebook documents the fields used in the IBM 6500 analysis of **Case 31, Employees Federal Credit Union**. Each row is a member survey record. The supplied SPSS file had 128 records. Unanswered items were retained as missing.
+The codebook documents the fields used in the IBM 6500 analysis of **Case 31, Employees Federal Credit Union**. I started with 128 records in the SPSS file, one per survey response. I kept unanswered items as missing.
 
 | Source field | Analysis field | Meaning and coding | Model role |
 |---|---|---|---|

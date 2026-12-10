@@ -5,7 +5,7 @@ description: "Reproducible survey analysis and website measurement projects by N
 
 ## What shapes a credit union member’s overall rating?
 
-I analyzed a class case about the Employees Federal Credit Union. I wanted to see whether members’ ratings of staff and operations were related to how they rated the credit union overall. The file contained **128 survey records**.
+For IBM 6500, I worked with a member survey from the Employees Federal Credit Union. I wanted to see whether members’ ratings of staff and operations were related to how they rated the credit union overall. The file contained **128 survey records**.
 
 The operational survey items were weak as one combined measure, so I also tested four service items separately. In that second model, employee ratings had the strongest positive standardized association with overall ratings (**β = .441**). Prompt loan processing was the only one of the four individual service items supported at the .05 level (**β = .186, p = .019**).
 

@@ -65,4 +65,4 @@ For the store, I’d look at which pages those visitors landed on before decidin
 | Which work do visitors open? | Pages and screens, using page path and views | Compare the project pages and decide what to feature on Home. |
 | Are people reaching my résumé? | Views of `/resume.html` within the portfolio site | Check whether the résumé link is visible and easy to reach. |
 
-I’ll compare reports over the same date range and filter them to this site. The number of page views can include repeats, so I’ll use it as a measure of page activity.
+I’ll compare reports over the same date range and filter them to this site. Someone can open my résumé twice, so I’ll count those as two views even if they came from the same person.

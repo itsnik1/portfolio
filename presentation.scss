@@ -2,7 +2,7 @@
 $body-bg: #f8f7f2;
 $body-color: #202e29;
 $link-color: #315b48;
-$presentation-heading-color: #193a30;
+$presentation-heading-color: #0f6027;
 $presentation-heading-font: "Iowan Old Style", Georgia, serif;
 $font-family-sans-serif: system-ui, sans-serif;
 $presentation-font-size-root: 35px;
@@ -10,7 +10,7 @@ $presentation-font-size-root: 35px;
 /*-- scss:rules --*/
 .reveal h2 { font-size: 1.75em; letter-spacing: -.045em; }
 .reveal .slide-number { color: #fff; background: #24483b; }
-.reveal .progress { color: #61866e; height: 5px; }
+.reveal .progress { color: #438b3a; height: 5px; }
 .reveal .title-slide h1, .reveal .title-slide p, .reveal .title-slide .quarto-title-author-name {
   color: #fffdf4;
 }

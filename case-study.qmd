@@ -3,7 +3,7 @@ title: "What shapes member ratings?"
 description: "A RevealJS presentation on employee ratings, loan processing, and member research for the credit union case study."
 ---
 
-Which parts of the credit union experience mattered to members? I looked at how people rated the staff, the loan process, and the credit union overall.
+If I were presenting this to the credit union, I’d start with two questions. What went well when members talked to staff? Where did they get stuck waiting for a loan? These slides show why I’d ask about those experiences first.
 
 [Open the RevealJS presentation →](presentation.html){.action}
 
