@@ -3,7 +3,7 @@ title: "Website Traffic Analytics"
 description: "Measurement plan and Google Analytics 4 reporting for the Nikolas Sahami portfolio."
 ---
 
-I want to see which channels bring visitors to this portfolio, what work they explore, and whether they reach my résumé.
+For my GA4 class exercise, I wanted to know whether the channel bringing in the most visits also brought in the most engaged sessions.
 
 ```{r}
 #| echo: false
@@ -24,7 +24,7 @@ channel <- read_report("research/input/traffic-acquisition.csv", c("Channel", "S
 pages <- read_report("research/input/pages-and-screens.csv", c("Page", "Views"))
 
 if (is.null(channel) && is.null(pages)) {
-  cat("I don’t have visitor counts for this portfolio yet. Below is a traffic acquisition analysis I completed using the Google Merchandise Store demo account.\n\n")
+  cat("I used the Google Merchandise Store demo account for this comparison. The portfolio section below is my plan for measuring this site.\n\n")
 } else {
   if (!file.exists(period) || !length(readLines(period, warn = FALSE))) {
     stop("Add the GA4 reporting date range in research/input/reporting-period.txt.")
@@ -57,7 +57,7 @@ For the store, I’d look at which pages those visitors landed on before decidin
 
 *Source: My GA4 Micro-Application, Part 2. Google Merchandise Store demo property.*
 
-## What I’ll measure on my portfolio
+## How I’d measure this portfolio {#what-ill-measure-on-my-portfolio}
 
 | Question | GA4 report or event | What I’d do with it |
 |---|---|---|
@@ -65,4 +65,4 @@ For the store, I’d look at which pages those visitors landed on before decidin
 | Which work do visitors open? | Pages and screens, using page path and views | Compare the project pages and decide what to feature on Home. |
 | Are people reaching my résumé? | Views of `/resume.html` within the portfolio site | Check whether the résumé link is visible and easy to reach. |
 
-I’ll compare reports over the same date range and filter them to this site. Someone can open my résumé twice, so I’ll count those as two views even if they came from the same person.
+I’d start with résumé views. If people are opening my projects but hardly anyone reaches my résumé, I’d try moving the link. One person can open it twice, so two views could still be the same visitor.

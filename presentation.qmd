@@ -60,5 +60,5 @@ I’d repeat the survey after any changes to see whether members gave the servic
 [Back to the portfolio and report](case-study.html)
 
 ::: {.notes}
-I see the results as a way to prioritize follow-up research. The file has 128 records and the survey was taken at one point in time.
+The survey tells me where I’d start asking questions. To find out whether faster loan processing actually changes members’ ratings, I’d need to hear from them again.
 :::

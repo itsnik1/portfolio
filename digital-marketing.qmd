@@ -9,7 +9,7 @@ With an eclipse tour, the hardest thing to explain is what it feels like when th
 
 ### Some things you have to see for yourself
 
-I used the same line across ads for the northern lights, Easter Island, and a total solar eclipse. I adapted the visuals and copy to each destination and prepared square, vertical, and horizontal versions. The eclipse copy described the experience of totality and pointed readers to upcoming tours.
+“Some things you have to see for yourself” started with a pretty literal idea for an eclipse ad. It also made sense for our other tours, so I kept the headline and changed the photo for each destination. These are the wide versions. I also made square and vertical layouts.
 
 
 ```{=html}
@@ -22,7 +22,7 @@ I used the same line across ads for the northern lights, Easter Island, and a to
 
 ### Experience Wonder
 
-I used “Experience Wonder” for tours in Spain, Iceland, and Egypt. These are the wide ads side by side, followed by the postcard I designed for the same campaign.
+Experience Wonder ran in print, too. After the tour ads below, you can see how I used the same campaign on a postcard.
 
 ```{=html}
 <div class="proofs campaign">
@@ -38,4 +38,4 @@ I used “Experience Wonder” for tours in Spain, Iceland, and Egypt. These are
 
 During my internship with Kayla Sloan LLC, I helped plan organic and paid social campaigns. I also worked on Google Ads keywords and on-page SEO. That meant thinking about what someone might search for and what they would find once they reached the landing page.
 
-On the email side, I helped prepare campaigns, organize audience segments, and review performance. Working on the emails and the website gave me a better sense of what happens after someone clicks through.
+I also helped decide who should receive each email. Once it went out, I helped review how it performed.

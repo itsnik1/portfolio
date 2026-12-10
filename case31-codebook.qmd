@@ -23,4 +23,4 @@ The codebook documents the fields used in the IBM 6500 analysis of **Case 31, Em
 | q37 | q37r | Overall rating, 6 − q37, with 1 = very poor and 5 = excellent | Outcome |
 | q38 | residence | Headquarters area = 1, elsewhere = 0 | Control |
 
-The R source verifies the improved-direction recodes against the supplied data. It checks the observed ranges before fitting models and uses full-information maximum likelihood for missing values. See the [full HTML report](assets/case31-full-report.html) for the exact model formulas and the preparation code.
+For some questions, a low number was the favorable answer. I reversed those scales in R so higher scores would consistently mean a better rating. It checks the observed ranges before fitting models and uses full-information maximum likelihood for missing values. See the [full HTML report](assets/case31-full-report.html) for the exact model formulas and the preparation code.

@@ -3,8 +3,8 @@ title: "What shapes member ratings?"
 description: "A RevealJS presentation on employee ratings, loan processing, and member research for the credit union case study."
 ---
 
-If I were presenting this to the credit union, I’d start with two questions. What went well when members talked to staff? Where did they get stuck waiting for a loan? These slides show why I’d ask about those experiences first.
+If I worked at the credit union, I’d want to hear more from members about the staff they dealt with. That connection stood out most in the survey. In the slides, I walk through how I checked it in R.
 
 [Open the RevealJS presentation →](presentation.html){.action}
 
-The [HTML report](assets/case31-full-report.html) and [survey codebook](case31-codebook.qmd) document the variables, models, and results.
+The [HTML report](assets/case31-full-report.html) and [survey codebook](case31-codebook.qmd) give the details behind the slides.

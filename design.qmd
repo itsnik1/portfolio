@@ -32,7 +32,7 @@ For the 2026 eclipse tours, I designed shirts for Iceland and Mallorca. On the I
 
 ### Mallorca, Spain
 
-For Mallorca I went with yellow, red, and black. The eclipse sits between two spires on one side. On the other, the destination and tour date sit above the illustration. You can see how the lettering reads from a few feet away in the photo from the tour.
+The Mallorca shirts are easy to spot in the group photo because of the yellow. I put the eclipse between the two spires and gave the destination its own side, with “Mallorca, Spain” across the top.
 
 ```{=html}
 <div class="proofs mallorca">
