@@ -76,3 +76,15 @@ main.column-page { max-width: 1170px; }
   .hero { grid-template-columns: 1fr; }
   .portrait { max-width: 210px; }
 }
+:root { --paper:#faf9f6; --ink:#211e1d; --muted:#655f59; --green:#6d302e; --line:#d4cfc7; }
+main.column-page { width:min(100%,1180px); margin-inline:auto; }
+.hero { grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr); gap:clamp(2rem,5vw,5rem); }
+.hero h1 { font-size:clamp(3.8rem,7vw,7rem); }
+.lead-photo { margin:0; }
+.lead-photo img,.studio-gallery img { display:block; width:100%; height:auto; }
+.lead-photo figcaption { margin-top:.65rem; font-size:.85rem; color:var(--muted); }
+.studio-gallery { display:grid; grid-template-columns:1fr 1fr; gap:clamp(.65rem,2vw,1.6rem); margin:2rem 0; align-items:center; }
+.bio-photo { width:96px; height:96px; border-radius:50%; margin-bottom:1rem; }
+.photo-grid .card-cover { aspect-ratio:1; }
+.navbar-brand,.navbar .nav-link { color:var(--ink); }
+@media(max-width:700px){ .hero,.studio-gallery {grid-template-columns:1fr;} }

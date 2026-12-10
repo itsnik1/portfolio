@@ -6,16 +6,16 @@ page-layout: full
 
 ## Sirius Travel playing cards
 
-I designed this astronomy-themed deck for Sirius Travel. It’s sold as tour merchandise. These are six pieces of the final card artwork.
+I designed this deck for Sirius Travel’s merchandise collection and photographed the finished cards and packaging.
 
-<div class="deck-gallery">
-<img src="assets/card-1.jpg" alt="Sirius Travel playing card artwork, sample 1" loading="lazy">
-<img src="assets/card-11.jpg" alt="Sirius Travel playing card artwork, sample 2" loading="lazy">
-<img src="assets/card-24.jpg" alt="Sirius Travel playing card artwork, sample 3" loading="lazy">
-<img src="assets/card-37.jpg" alt="Sirius Travel playing card artwork, sample 4" loading="lazy">
-<img src="assets/card-51.jpg" alt="Sirius Travel playing card artwork, sample 5" loading="lazy">
-<img src="assets/card-55.jpg" alt="Sirius Travel playing card artwork, sample 6" loading="lazy">
+```{=html}
+<div class="studio-gallery">
+<img src="assets/studio-65bff945d06d61d3.jpg" alt="The illustrated deck and its open box on green felt">
+<img src="assets/studio-73fe7c695af295b6.jpg" alt="Three boxes photographed upright at the bar">
+<img src="assets/studio-aac48d84e912b86a.jpg" alt="Playing cards fanned out beside the deck">
+<img src="assets/studio-8ce37ada524da5f0.jpg" alt="Detail of the illustrated faces, suits, and card backs">
 </div>
+```
 
 [See the playing card project on Adobe Portfolio →](https://niksahami.myportfolio.com/playing-cards)
 

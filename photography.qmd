@@ -4,6 +4,7 @@ description: "Photography by Nikolas Sahami, including product work, an eclipse,
 page-layout: full
 ---
 
+```{=html}
 <div class="work-grid photo-grid">
   <a class="project-card" href="https://niksahami.myportfolio.com/product-photography">
     <div class="card-cover"><img src="assets/product-photography.jpg" alt="Product photography collection cover" loading="lazy"></div>
@@ -22,3 +23,4 @@ page-layout: full
     <h2>Summer in Boulder <span>↗</span></h2>
   </a>
 </div>
+```

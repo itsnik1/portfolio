@@ -18,7 +18,7 @@ project:
 
 website:
   title: "Nikolas Sahami"
-  site-url: https://itsnik1.github.io/m10-quarto-portfolio/
+  site-url: https://itsnik1.github.io/portfolio/
   description: "Digital marketing, photography, design, and marketing analytics by Nikolas Sahami."
   image: assets/portrait.jpg
   open-graph: true
@@ -46,7 +46,7 @@ website:
         href: resume.qmd
   page-footer:
     left: "Nikolas Sahami"
-    right: "[Adobe Portfolio](https://niksahami.myportfolio.com/) · [GitHub](https://github.com/itsnik1/m10-quarto-portfolio)"
+    right: "[Adobe Portfolio](https://niksahami.myportfolio.com/) · [GitHub](https://github.com/itsnik1/portfolio)"
 format:
   html:
     theme: cosmo
