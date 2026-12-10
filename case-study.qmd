@@ -8,3 +8,5 @@ If I worked at the credit union, I’d want to hear more from members about the 
 [Open the RevealJS presentation →](presentation.html){.action}
 
 The [HTML report](assets/case31-full-report.html) and [survey codebook](case31-codebook.qmd) give the details behind the slides.
+
+I used a dark green title slide to match my portfolio. On the results slide, I gave the chart the full width so the smaller estimates are still readable. [View my slide theme](https://github.com/itsnik1/portfolio/blob/main/presentation.scss).

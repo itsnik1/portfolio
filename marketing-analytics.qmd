@@ -14,6 +14,7 @@ I first tried grouping the questions about operations into one measure. They did
 I would use the results to investigate staff interactions and the loan process first. It was a one-time survey, and both models produced an estimation warning, so I’d treat the results as a starting point for follow-up research.
 
 - [Read the full HTML report and R code](assets/case31-full-report.html)
+- [Download the reproducible project](assets/credit-union-analysis.zip) (Quarto source and survey data)
 - [Open the survey codebook](case31-codebook.qmd)
 - [View the RevealJS case study](case-study.qmd)
 
