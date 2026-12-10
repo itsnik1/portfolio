@@ -2,6 +2,7 @@
 title: "Nikolas Sahami"
 description: "Cal Poly Pomona digital marketing graduate student and Sirius Travel marketing coordinator. Explore selected campaigns, design, photography, and customer research."
 title-block-style: none
+editor: source
 page-layout: full
 ---
 
@@ -39,8 +40,9 @@ page-layout: full
 </section>
 
 <section class="about-strip">
-  <div><img class="bio-photo" src="assets/portrait.jpg" alt="Nikolas Sahami"><h2>About me</h2></div>
+  <img class="bio-photo" src="assets/portrait.jpg" alt="Nikolas Sahami">
   <div>
+    <h2>About me</h2><p>At Sirius Travel, I work on the materials people see before a trip and the merchandise they can bring home. The playing cards are one example. I designed the deck, then photographed the finished cards and packaging for my portfolio.</p>
     <p>I’m pursuing an M.S. in Digital Marketing at Cal Poly Pomona, where I completed my B.S. in Marketing Management in 2026. I’m looking for a digital marketing role where I can design campaigns and measure how they perform.</p>
     <p>I use Illustrator and Photoshop for design, Lightroom for photography, and R for survey analysis.</p>
   </div>

@@ -50,6 +50,6 @@ website:
 format:
   html:
     theme: cosmo
-    css: styles.css
+    css: portfolio-studio.css
     toc: false
     anchor-sections: false

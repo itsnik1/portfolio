@@ -4,23 +4,32 @@ description: "Photography by Nikolas Sahami, including product work, an eclipse,
 page-layout: full
 ---
 
-```{=html}
-<div class="work-grid photo-grid">
-  <a class="project-card" href="https://niksahami.myportfolio.com/product-photography">
-    <div class="card-cover"><img src="assets/product-photography.jpg" alt="Product photography collection cover" loading="lazy"></div>
-    <h2>Product photography <span>↗</span></h2>
-  </a>
-  <a class="project-card" href="https://niksahami.myportfolio.com/eclipse-2026">
-    <div class="card-cover"><img src="assets/eclipse-2026.jpg" alt="Eclipse 2026 photography collection cover" loading="lazy"></div>
-    <h2>Eclipse 2026 <span>↗</span></h2>
-  </a>
-  <a class="project-card" href="https://niksahami.myportfolio.com/woodchip">
-    <div class="card-cover"><img src="assets/woodchip.jpg" alt="Woodchip photography collection cover" loading="lazy"></div>
-    <h2>Woodchip <span>↗</span></h2>
-  </a>
-  <a class="project-card" href="https://niksahami.myportfolio.com/boulder-summer-26">
-    <div class="card-cover"><img src="assets/summer-in-boulder.jpg" alt="Summer in Boulder photography collection cover" loading="lazy"></div>
-    <h2>Summer in Boulder <span>↗</span></h2>
-  </a>
-</div>
-```
+I photograph the products I design, including the Sirius Travel deck. I also take my camera on trips and around Boulder. These collections bring together the studio work and the photos I take when I’m out with my camera.
+
+:::: {.work-grid .photo-grid}
+
+::: {.photo-entry}
+[![Product photography](assets/product-photography.jpg)](https://niksahami.myportfolio.com/product-photography)
+
+### [Product photography](https://niksahami.myportfolio.com/product-photography)
+:::
+
+::: {.photo-entry}
+[![Eclipse 2026](assets/eclipse-2026.jpg)](https://niksahami.myportfolio.com/eclipse-2026)
+
+### [Eclipse 2026](https://niksahami.myportfolio.com/eclipse-2026)
+:::
+
+::: {.photo-entry}
+[![Woodchip](assets/woodchip.jpg)](https://niksahami.myportfolio.com/woodchip)
+
+### [Woodchip](https://niksahami.myportfolio.com/woodchip)
+:::
+
+::: {.photo-entry}
+[![Summer in Boulder](assets/summer-in-boulder.jpg)](https://niksahami.myportfolio.com/boulder-summer-26)
+
+### [Summer in Boulder](https://niksahami.myportfolio.com/boulder-summer-26)
+:::
+
+::::
