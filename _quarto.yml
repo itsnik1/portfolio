@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - digital-marketing.qmd
+    - marketing-analytics.qmd
+    - design.qmd
+    - photography.qmd
+    - resume.qmd
+    - case-study.qmd
+    - presentation.qmd
+    - case31-codebook.qmd
+    - dashboard.qmd
+  resources:
+    - assets/
+    - .nojekyll
+
+website:
+  title: "Nikolas Sahami"
+  site-url: https://itsnik1.github.io/m10-quarto-portfolio/
+  description: "Digital marketing, photography, design, and marketing analytics by Nikolas Sahami."
+  image: assets/portrait.jpg
+  open-graph: true
+  twitter-card: true
+  search: true
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - text: Digital Marketing
+        href: digital-marketing.qmd
+      - text: Marketing Analytics
+        href: marketing-analytics.qmd
+      - text: Creative Work
+        menu:
+          - text: Design
+            href: design.qmd
+          - text: Photography
+            href: photography.qmd
+      - text: Case Study Slides
+        href: case-study.qmd
+      - text: Website Traffic
+        href: dashboard.qmd
+      - text: Resume
+        href: resume.qmd
+  page-footer:
+    left: "Nikolas Sahami"
+    right: "[Adobe Portfolio](https://niksahami.myportfolio.com/) · [GitHub](https://github.com/itsnik1/m10-quarto-portfolio)"
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
+    anchor-sections: false

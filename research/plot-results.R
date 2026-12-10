@@ -1,0 +1,11 @@
+results <- read.csv("research/case31-public-results.csv")
+png("assets/case31-results.png", width = 1160, height = 435, res = 140, bg = "#f8f7f2")
+par(mar = c(4.1, 11.1, 1.1, 2.2), family = "sans", fg = "#263b32", col.axis = "#263b32", col.lab = "#263b32")
+beta <- rev(results$standardized_beta)
+positions <- barplot(beta, horiz = TRUE, col = c("#76917b", "#27523e"),
+                     xlim = c(0, .52), axes = FALSE, border = NA, space = .65)
+axis(1, at = seq(0, .5, .1), las = 1, col = "#719080", cex.axis = .85)
+axis(2, at = positions, labels = rev(results$predictor), las = 1, tick = FALSE)
+text(beta + .014, positions, sprintf("%.3f", beta), adj = 0, col = "#263b32")
+mtext("Standardized association with overall rating (β)", side = 1, line = 2.75)
+dev.off()

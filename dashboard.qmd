@@ -1,0 +1,68 @@
+---
+title: "Website Traffic Analytics"
+description: "Measurement plan and Google Analytics 4 reporting for the Nikolas Sahami portfolio."
+---
+
+I want to see which channels bring visitors to this portfolio, what work they explore, and whether they reach my résumé.
+
+```{r}
+#| echo: false
+#| results: asis
+#| warning: false
+
+read_report <- function(path, fields) {
+  if (!file.exists(path)) return(NULL)
+  report <- read.csv(path, check.names = FALSE)
+  if (!all(fields %in% names(report))) {
+    stop(path, " must have these columns: ", paste(fields, collapse = ", "))
+  }
+  report
+}
+
+period <- "research/input/reporting-period.txt"
+channel <- read_report("research/input/traffic-acquisition.csv", c("Channel", "Sessions"))
+pages <- read_report("research/input/pages-and-screens.csv", c("Page", "Views"))
+
+if (is.null(channel) && is.null(pages)) {
+  cat("I don’t have visitor counts for this portfolio yet. Below is a traffic acquisition analysis I completed using the Google Merchandise Store demo account.\n\n")
+} else {
+  if (!file.exists(period) || !length(readLines(period, warn = FALSE))) {
+    stop("Add the GA4 reporting date range in research/input/reporting-period.txt.")
+  }
+  cat("**Reporting period:** ", paste(readLines(period, warn = FALSE), collapse = " "), "\n\n", sep = "")
+  if (!is.null(channel)) {
+    cat("## Traffic by channel\n\n")
+    print(knitr::kable(head(channel[order(channel$Sessions, decreasing = TRUE), c("Channel", "Sessions")], 10)))
+    cat("\n\n")
+  }
+  if (!is.null(pages)) {
+    cat("## Most-viewed pages\n\n")
+    print(knitr::kable(head(pages[order(pages$Views, decreasing = TRUE), c("Page", "Views")], 10)))
+    cat("\n\n")
+  }
+}
+```
+
+## How visitors found the Google Merchandise Store
+
+I compared two consecutive 28-day periods in the GA4 Traffic acquisition report. Direct brought in more sessions, but Organic Search had the most **engaged sessions** in the later period.
+
+| Organic Search | Previous 28 days | Latest 28 days in my exercise |
+|---|---:|---:|
+| Engaged sessions | 19,077 | 24,328 |
+
+That’s **5,251 more engaged sessions**, up **27.5%**. The organic engagement rate was **71.38%** in the latest period. Looking at sessions alone would have missed how often people who found the store through search actually engaged.
+
+For the store, I’d look at which pages those visitors landed on before deciding where to spend more time on SEO.
+
+*Source: My GA4 Micro-Application, Part 2. Google Merchandise Store demo property.*
+
+## What I’ll measure on my portfolio
+
+| Question | GA4 report or event | What I’d do with it |
+|---|---|---|
+| How do people find the portfolio? | Traffic acquisition, grouped by session default channel | See whether search, referrals, or shared links are bringing people in. |
+| Which work do visitors open? | Pages and screens, using page path and views | Compare the project pages and decide what to feature on Home. |
+| Are people reaching my résumé? | Views of `/resume.html` within the portfolio site | Check whether the résumé link is visible and easy to reach. |
+
+I’ll compare reports over the same date range and filter them to this site. The number of page views can include repeats, so I’ll use it as a measure of page activity.

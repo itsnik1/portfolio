@@ -1,0 +1,372 @@
+---
+title: "Case 31: Structural Equation Modeling"
+author: "Nik Sahami"
+date: "2026-12-08"
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+  error: false
+---
+
+# Purpose and Case Context
+
+In the previous assignment, I checked whether the employee and operational items worked as measures. Here, I used SEM to see how those ratings relate to members' overall opinion of the credit union. I also included current loan status and headquarters-area residence. This looks at how members evaluate the credit union, rather than directly answering why they borrow elsewhere.
+
+# Learning Notes: Structural Equation Modeling
+
+The **measurement model** checks how well the survey items measure each factor. The **structural model** looks at how those factors and the observed variables relate to each other. CFA focuses on the first part; SEM lets us test the proposed paths too. Standardized coefficients put the relationships on a common scale. The direct effect goes from employee proficiencies to the overall rating. The indirect effect goes through operational effectiveness, and the total effect adds the two together. Since the survey was taken at one point in time, these paths don't show that one thing caused another.
+
+# Case 31 Hypotheses and Model Rationale
+
+R3 asks about members' views of employees, while R6 asks about how well the credit union operates. I expected members who rated employees highly to also give better operational and overall ratings, since they deal with staff when using these services. That is the reasoning behind the positive paths below. I included Q27 because current borrowers may have different service experiences and Q38 because R4 asks about differences by residence. I did not predict a direction for either control.
+
+| Hypothesis/research question | Predictor | Outcome | Variable type | Expected direction or relationship | Planned test |
+|----|----|----|----|----|----|
+| R3/R6: employee and operational evaluations | Employee proficiencies | Operational effectiveness | Latent → latent | Positive | Structural path a |
+| H5 logic: operational experience and overall evaluation | Operational effectiveness | q37r | Latent → observed | Positive | Structural path b |
+| R3: employee evaluations | Employee proficiencies | q37r | Latent → observed | Positive | Direct path c′ |
+| Integrated R3/R6 model | Employee proficiencies through operational effectiveness | q37r | Latent → latent → observed | Positive indirect association | a × b |
+| H5a–H5d: item-level alternative | q31, q32, q33, q34 separately | q37r | Observed → observed | Positive | Four direct paths |
+| Loan-status adjustment | q27 | Operational effectiveness; q37r | Observed → latent/observed | Non-directional | Two control paths |
+| R4: headquarters-area differences | q38 | Operational effectiveness; q37r | Observed → latent/observed | Non-directional | Two control paths |
+
+The instructions use both H3 and H5 for the relationships between q31–q34 and q37r. I use H5a–H5d throughout this report. H1 and H2 also have different wording in the case table and the SEM instructions, so I left them out of this analysis. The outcome is named `q37r` in the data, which I used in place of `Q37rr`. I allowed residence and employee proficiencies to be related, but did not test the employee-group comparison from R4 separately.
+
+# Constructs, Indicators, and Variable Roles
+
+| Construct/variable | Indicators or coding | Role |
+|----|----|----|
+| Employee_Proficiencies | q3 courtesy, q4 helpfulness, q5 professionalism, q6 availability | Latent predictor |
+| Operational_Effectiveness | q9r statement frequency, q10r accuracy, q11_yes clarity, q12_yes account confidentiality, q31 financial confidentiality, q32 loan-processing promptness, q33 service adequacy, q34 application simplicity | Latent mediator |
+| q27 → loan_status | 1 = current borrower; 0 = not a current borrower | Observed control |
+| q38 → residence | 1 = headquarters area; 0 = elsewhere | Observed control |
+| q37r | 1 = very poor through 5 = excellent | Observed endogenous outcome |
+
+In Assignment 1, the four employee items worked well together, but the eight operational items did not. I still ran the recommended integrated model to show what happens when we use that weak factor. I would not rely on it to test the structural hypotheses. The alternative keeps q31–q34 separate, which follows my earlier measurement decision.
+
+# Data Preparation
+
+```{r}
+#| label: setup
+library(haven)
+library(dplyr)
+library(tidyr)
+library(lavaan)
+library(knitr)
+
+fmt <- function(x) formatC(x, digits = 3, format = "f")
+fmt_p <- function(x) format.pval(x, digits = 3, eps = .001)
+
+files <- c("input/Case31_NS_cleaned.sav", "data/Case31_NS_cleaned.sav", "Case31_NS_cleaned.sav")
+data_file <- files[file.exists(files)][1]
+if (is.na(data_file)) stop("Place Case31_NS_cleaned.sav in the input/ folder.")
+dat <- read_sav(data_file)
+required <- c("q3", "q4", "q5", "q6", "q9", "q10", "q10r", "q11", "q12",
+              "q27", "q31", "q32", "q33", "q34", "q37", "q37r", "q38")
+stopifnot(all(required %in% names(dat)))
+
+# Verify coding from SPSS labels.
+coding <- function(x) {
+  labs <- sort(attr(x, "labels"))
+  paste(paste0(unname(labs), " = ", names(labs)), collapse = "; ")
+}
+tibble(Item = c("q9", "q10r", "q11", "q12", "q27", "q38", "q37r"),
+       Coding = vapply(dat[c("q9", "q10r", "q11", "q12", "q27", "q38", "q37r")],
+                       coding, character(1))) |> kable()
+
+# Preserve Assignment 1 coding.
+stopifnot(isTRUE(all.equal(as.numeric(dat$q10r), 5 - as.numeric(dat$q10))),
+          isTRUE(all.equal(as.numeric(dat$q37r), 6 - as.numeric(dat$q37))))
+if ("q9r" %in% names(dat)) {
+  stopifnot(isTRUE(all.equal(as.numeric(dat$q9r), 6 - as.numeric(dat$q9))))
+} else {
+  dat$q9r <- 6 - as.numeric(dat$q9)
+}
+yes_no <- function(x) {
+  case_when(x == 1 ~ 1, x == 2 ~ 0, .default = NA_real_)
+}
+items <- dat |>
+  transmute(across(c(q3:q6, q9r, q10r), as.numeric),
+            q11_yes = yes_no(q11), q12_yes = yes_no(q12),
+            across(q31:q34, as.numeric), q37r = as.numeric(q37r),
+            loan_status = yes_no(q27), residence = yes_no(q38))
+
+# Check ranges; nonresponses stay missing.
+allowed <- list(q3 = 1:5, q4 = 1:5, q5 = 1:5, q6 = 1:5,
+                q9r = 1:5, q10r = 1:4, q11_yes = 0:1, q12_yes = 0:1,
+                q31 = 1:5, q32 = 1:5, q33 = 1:5, q34 = 1:5,
+                q37r = 1:5, loan_status = 0:1, residence = 0:1)
+stopifnot(all(vapply(names(items), function(v) {
+  all(na.omit(items[[v]]) %in% allowed[[v]])
+}, logical(1))))
+items |>
+  pivot_longer(everything(), names_to = "Item", values_to = "Score") |>
+  group_by(Item) |>
+  summarise(N = sum(!is.na(Score)), Missing = sum(is.na(Score)),
+            Mean = mean(Score, na.rm = TRUE), SD = sd(Score, na.rm = TRUE),
+            Min = min(Score, na.rm = TRUE), Max = max(Score, na.rm = TRUE),
+            .groups = "drop") |> kable(digits = 2)
+```
+
+The cleaned file has `r nrow(dat)` members. q12 has `r sum(is.na(items$q12_yes))` missing answers and q37r has `r sum(is.na(items$q37r))`. Only `r sum(items$q11_yes == 0)` members answered no to q11, so that item has very little variation. The values were all within their expected ranges. I kept q10r from Assignment 1 so higher scores still mean better statement accuracy. I did not center the variables or make any other scale changes. Reversing q9 puts “about right” above “not often enough,” which works for the answers in this file. The full scale is less straightforward because “too often” would score above “about right.”
+
+# Proposed Structural Model
+
+```{r}
+#| label: model-diagram
+#| echo: false
+#| fig-width: 11
+#| fig-height: 6
+#| fig-cap: "EP = Employee_Proficiencies; OE = Operational_Effectiveness. Dashed arrows are control paths. The indirect pathway is EP → OE → q37r. Exogenous covariances and residuals are omitted from the figure."
+par(mar = c(0, 0, 0, 0))
+plot.new(); plot.window(xlim = c(0, 16), ylim = c(0, 9))
+node <- function(x, y, label, latent = FALSE, width = 1.1) {
+  if (latent) {
+    t <- seq(0, 2*pi, length.out = 100)
+    polygon(x + width*cos(t), y + .48*sin(t), col = "#e9f0f7", border = "#3e6080")
+  } else rect(x-width, y-.25, x+width, y+.25, col = "#f7f7f7", border = "#666666")
+  text(x, y, label, cex = .82)
+}
+# Measurement arrows and all indicators.
+ex <- c(1, 2.5, 4, 5.5)
+ox <- seq(7, 15.4, length.out = 8)
+for (x in ex) arrows(3.2, 5.55, x, 7.5, length = .07, col = "#888888")
+for (x in ox) arrows(11.2, 5.55, x, 7.5, length = .07, col = "#888888")
+for (i in seq_along(ex)) node(ex[i], 7.8, paste0("q", i+2), width = .55)
+for (i in seq_along(ox)) node(ox[i], 7.8,
+  c("q9r", "q10r", "q11_yes", "q12_yes", "q31", "q32", "q33", "q34")[i], width = .53)
+# Structural and control arrows.
+arrows(4.75, 5.1, 9.65, 5.1, length = .09); text(7.2, 5.4, "a")
+arrows(4.1, 4.65, 7.0, 2.65, length = .09); text(5.1, 3.6, "c′")
+arrows(10.3, 4.65, 8.1, 2.65, length = .09); text(9.6, 3.5, "b")
+for (x in c(3.2, 12.8)) {
+  arrows(x, .95, 7.55, 2.05, length = .08, lty = 2)
+  if (x == 3.2) {
+    segments(x, .95, x, 3.7, lty = 2, col = "#888888")
+    arrows(x, 3.7, 9.9, 4.8, length = .08, lty = 2, col = "#888888")
+  } else arrows(x, .95, 11.2, 4.55, length = .08, lty = 2, col = "#888888")
+}
+node(3.2, 5.1, "Employee proficiencies", TRUE, 1.5)
+node(11.2, 5.1, "Operational effectiveness", TRUE, 1.6)
+node(7.55, 2.35, "q37r: overall evaluation", width = 1.55)
+node(3.2, .65, "q27: loan status (control)", width = 1.7)
+node(12.8, .65, "q38: residence (control)", width = 1.7)
+```
+
+The model includes paths from employee proficiencies to operational effectiveness and the overall rating. The idea is that members' experiences with staff may be related to how they view both the services and the credit union as a whole. The operational path to q37r follows the service-rating relationships in H5. Loan status and residence are controls in both equations. I fixed the first loading of each factor to 1 to set its scale and allowed the predictors to correlate. In this model, q31–q34 measure operational effectiveness; they are not also separate predictors of q37r.
+
+# R/lavaan Analysis
+
+I used MLR and full-information maximum likelihood (FIML), as in Assignment 1. MLR gives robust standard errors, and FIML uses the responses available from each member. This assumes the missing answers can be explained by observed information rather than the missing values themselves. Treating the ordinal and yes/no responses as numeric is still an approximation. I did not have the SEM lecture example to check whether it used the same approach.
+
+```{r}
+#| label: estimate-models
+measurement_model <- '
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+  Operational_Effectiveness =~ q9r + q10r + q11_yes + q12_yes + q31 + q32 + q33 + q34
+'
+fit_cfa <- cfa(measurement_model, data = items, std.lv = TRUE,
+               estimator = "MLR", missing = "fiml")
+
+sem_model <- '
+  # Measurement model
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+  Operational_Effectiveness =~ q9r + q10r + q11_yes + q12_yes + q31 + q32 + q33 + q34
+
+  # Structural model
+  Operational_Effectiveness ~ a*Employee_Proficiencies + loan_status + residence
+  q37r ~ b*Operational_Effectiveness + cprime*Employee_Proficiencies + loan_status + residence
+
+  # Exogenous covariances
+  Employee_Proficiencies ~~ loan_status + residence
+  loan_status ~~ residence
+
+  # Indirect and total effects
+  indirect := a*b
+  total := cprime + (a*b)
+'
+fit_sem <- sem(sem_model, data = items, estimator = "MLR",
+               missing = "fiml", fixed.x = FALSE)
+stopifnot(lavInspect(fit_cfa, "converged"), lavInspect(fit_sem, "converged"))
+pe <- parameterEstimates(fit_sem, standardized = TRUE, ci = TRUE)
+```
+
+# Results
+
+## Measurement-model review
+
+```{r}
+#| label: measurement-review
+indices <- c("chisq.scaled", "df.scaled", "pvalue.scaled", "cfi.robust",
+             "tli.robust", "rmsea.robust", "rmsea.ci.lower.robust",
+             "rmsea.ci.upper.robust", "srmr")
+fit_row <- function(fit) as.numeric(fitMeasures(fit, indices))
+fit_comparison <- function(...) {
+  fits <- list(...)
+  out <- data.frame(Measure = c("Scaled chi-square", "df", "p", "Robust CFI",
+                               "Robust TLI", "Robust RMSEA", "RMSEA CI lower",
+                               "RMSEA CI upper", "SRMR"))
+  for (n in names(fits)) {
+    v <- fit_row(fits[[n]])
+    out[[n]] <- fmt(v); out[[n]][3] <- fmt_p(v[3])
+  }
+  kable(out)
+}
+fit_comparison(CFA = fit_cfa, Integrated_SEM = fit_sem)
+
+# Check the reproduced CFA against the prior HTML's rounded results.
+prior <- c(chisq.scaled = 129.328, df.scaled = 53, cfi.robust = .821,
+           tli.robust = .777, rmsea.robust = .102, srmr = .086)
+stopifnot(all(abs(fitMeasures(fit_cfa, names(prior)) - prior) < .001))
+
+cfa_loadings <- standardizedSolution(fit_cfa) |> filter(op == "=~")
+sem_loadings <- standardizedSolution(fit_sem) |> filter(op == "=~")
+cfa_loadings |>
+  transmute(Factor = ifelse(lhs == "Employee_Proficiencies", "Employee", "Operations"),
+            Item = rhs, CFA_loading = est.std) |>
+  mutate(SEM_loading = sem_loadings$est.std) |> kable(digits = 3)
+
+quality <- cfa_loadings |>
+  group_by(lhs) |>
+  summarise(Alpha = {
+    R <- cor(items[rhs], use = "pairwise.complete.obs")
+    r <- mean(R[lower.tri(R)]); n()*r/(1+(n()-1)*r)
+  }, CR = sum(est.std)^2/(sum(est.std)^2 + sum(1-est.std^2)),
+  AVE = mean(est.std^2), .groups = "drop")
+quality |> rename(Factor = lhs) |> kable(digits = 3)
+fc <- standardizedSolution(fit_cfa) |>
+  filter(op == "~~", lhs == "Employee_Proficiencies", rhs == "Operational_Effectiveness")
+fc |> transmute(Factor_correlation = est.std, Lower = ci.lower, Upper = ci.upper) |>
+  kable(digits = 3)
+```
+
+The CFA results match Assignment 1. All four employee loadings are above .70, with CR = .873 and AVE = .635. The operational items are much weaker: CR is .485, AVE is .139, and only q32 loads above .50. The factor correlation is .662, but Operations AVE is below their shared variance of .439. That does not give much support for treating Operations as a distinct, well-measured factor. I kept the assigned indicators in the integrated model to examine the proposed model, not because the measurement problem had been resolved.
+
+## Structural-model fit
+
+The integrated SEM has scaled χ²(`r as.integer(fitMeasures(fit_sem, "df"))`) = `r fmt(fitMeasures(fit_sem, "chisq.scaled"))`, p \< .001, robust CFI = `r fmt(fitMeasures(fit_sem, "cfi.robust"))`, TLI = `r fmt(fitMeasures(fit_sem, "tli.robust"))`, RMSEA = `r fmt(fitMeasures(fit_sem, "rmsea.robust"))`, and SRMR = `r fmt(fitMeasures(fit_sem, "srmr"))`. Taken together, these results show that the model does not fit well. Both models converged and had no negative variances, but lavaan warned that the parameter-covariance matrices were nearly singular. I would be cautious about the standard errors and significance tests. I checked the largest modification indices below but did not add paths or correlate errors just to improve fit.
+
+```{r}
+#| label: diagnostics
+stopifnot(all(subset(pe, op == "~~" & lhs == rhs)$est >= 0))
+modindices(fit_sem) |>
+  arrange(desc(mi)) |> slice_head(n = 3) |>
+  select(lhs, op, rhs, mi, epc) |> kable(digits = 3)
+r2 <- lavInspect(fit_sem, "r2")
+tibble(Outcome = c("Operational_Effectiveness", "q37r"),
+       R_squared = as.numeric(r2[c("Operational_Effectiveness", "q37r")])) |>
+  kable(digits = 3)
+```
+
+## Hypothesis testing
+
+In the tables, EP means employee proficiencies and OE means operational effectiveness. β is the standardized coefficient. The standard errors, confidence intervals, and p-values go with the unstandardized coefficient, B, and I used those p-values for the decisions. Even a significant path needs caution here because the operational measure and overall fit are weak.
+
+```{r}
+#| label: hypothesis-tests
+paths <- pe |> filter(op == "~")
+paths |>
+  transmute(Path = c("EP → OE", "Loan → OE", "Residence → OE", "OE → q37r",
+                     "EP → q37r", "Loan → q37r", "Residence → q37r"),
+            B = est, Beta = std.all, SE_B = se,
+            CI_B = paste0("[", fmt(ci.lower), ", ", fmt(ci.upper), "]"),
+            p = fmt_p(pvalue)) |> kable(digits = 3)
+paths |>
+  transmute(Hypothesis_RQ = c("R3/R6", "Loan control", "R4", "H5 logic",
+                             "R3 direct", "Loan control", "R4"),
+            Path = c("EP → OE", "Loan → OE", "Residence → OE", "OE → q37r",
+                     "EP → q37r", "Loan → q37r", "Residence → q37r"),
+            Expected = c("+", "None", "None", "+", "+", "None", "None"),
+            Beta = std.all, p = fmt_p(pvalue),
+            Decision = ifelse(pvalue < .05, "Supported provisionally", "Not supported")) |>
+  bind_rows(pe |> filter(op == ":=", lhs == "indirect") |>
+    transmute(Hypothesis_RQ = "R3/R6 indirect", Path = "EP → OE → q37r",
+              Expected = "+", Beta = std.all, p = fmt_p(pvalue),
+              Decision = ifelse(pvalue < .05, "Supported provisionally", "Not supported"))) |>
+  kable(digits = 3)
+```
+
+Members who rated employees more highly also tended to rate operations more highly. That path was positive and significant. The operational and direct employee paths to q37r were not significant at .05, and neither were the control paths. These results do not support those proposed relationships in this model, but they also do not prove that the relationships are absent.
+
+## Direct, indirect, and total effects
+
+```{r}
+#| label: effects
+pe |>
+  filter(label == "cprime" | op == ":=") |>
+  transmute(Effect = label, B = est, Beta = std.all, SE_B = se,
+            CI_B = paste0("[", fmt(ci.lower), ", ", fmt(ci.upper), "]"),
+            p = fmt_p(pvalue)) |> kable(digits = 3)
+```
+
+The indirect effect was .544, with a 95% interval from −.018 to 1.105 and p = .058. Since the interval includes zero, the proposed indirect relationship is not supported. The direct effect was also nonsignificant (p = `r fmt_p(pe$pvalue[pe$label == "cprime"])`), while the total effect was positive and significant (B = .933, p \< .001). A significant total effect does not tell us that the relationship works through operational effectiveness. These intervals use the delta method. I did not run a bootstrap, and the measurement problems still limit what we can conclude.
+
+## Item-level alternative: H5a–H5d
+
+Since the operational items did not work well as one factor in Assignment 1, I tested q31–q34 separately in this alternative. I kept the employee factor, loan status, and residence. This follows the item-level H5 hypotheses and avoids assuming that the four operational ratings all measure the same thing. It is a separate model with direct paths to q37r, so there is no operational mediation effect here.
+
+```{r}
+#| label: alternative
+item_level_model <- '
+  Employee_Proficiencies =~ q3 + q4 + q5 + q6
+  q37r ~ q31 + q32 + q33 + q34 + Employee_Proficiencies + loan_status + residence
+  Employee_Proficiencies ~~ q31 + q32 + q33 + q34 + loan_status + residence
+  q31 ~~ q32 + q33 + q34 + loan_status + residence
+  q32 ~~ q33 + q34 + loan_status + residence
+  q33 ~~ q34 + loan_status + residence
+  q34 ~~ loan_status + residence
+  loan_status ~~ residence
+'
+fit_item <- sem(item_level_model, data = items, estimator = "MLR",
+                missing = "fiml", fixed.x = FALSE)
+stopifnot(lavInspect(fit_item, "converged"))
+fit_comparison(Integrated = fit_sem, Item_level = fit_item)
+item_paths <- parameterEstimates(fit_item, standardized = TRUE) |> filter(op == "~")
+item_paths |>
+  transmute(Hypothesis = c("H5a", "H5b", "H5c", "H5d", "R3", "Loan control", "R4"),
+            Predictor = ifelse(rhs == "Employee_Proficiencies", "EP", rhs),
+            B = est, Beta = std.all, SE_B = se,
+            CI_B = paste0("[", fmt(ci.lower), ", ", fmt(ci.upper), "]"),
+            p = fmt_p(pvalue),
+            Decision = ifelse(pvalue < .05, "Supported", "Not supported")) |>
+  kable(digits = 3)
+```
+
+The alternative looks better on CFI and SRMR, although TLI = .895 and RMSEA = .079 still leave room for improvement. It also gives the near-singular covariance warning. Since the two models use different sets of observed variables, I did not use a nested model test to compare them. H5b, which concerns prompt loan processing, is supported. H5a, H5c, and H5d are not. Better employee ratings are also associated with better overall ratings. Headquarters-area residents gave lower overall ratings after accounting for the other predictors. The service items cover related experiences, which can make their separate effects harder to distinguish.
+
+# Interpretation, Managerial Meaning, and Limitations
+
+The employee items seem to work together, but I would not combine all eight operational items into one score. In the alternative model, employee ratings had the strongest positive standardized relationship with the overall rating (β = .441), followed by loan-processing promptness (β = .186). I would look more closely at those parts of the member experience. That does not mean changing them would necessarily cause overall ratings to improve. Loan status and residence help account for differences between members, while q37r gives us their overall evaluation. Because q37r is a single item, this model does not separate its measurement error from the rating itself.
+
+There are only 128 members, and their answers were collected at one point in time. Missing responses, the limited variation in q11, and treating ordinal and yes/no answers as numeric also affect the analysis. The case describes 123 usable questionnaires, but the supplied file has 128 records. I kept those records because there was no basis for choosing which ones to remove. I would want clearer operational measures, another sample, and responses collected over time before drawing stronger conclusions.
+
+# Conclusion
+
+The main issue is still the operational measure. The employee items hold together, but the full integrated model does not fit well enough to support the proposed mediation explanation. Keeping q31–q34 separate makes more sense based on Assignment 1. In that alternative, prompt loan processing and employee ratings are positively related to the overall rating; the other H5 item effects are not supported. These results point to relationships worth investigating, but they do not establish cause and effect.
+
+# References
+
+- *Case 31: Employees Federal Credit Union*, pp. 705–709
+- [lavaan: Estimators and more](https://lavaan.ugent.be/tutorial/est.html)
+- [lavaan: Mediation](https://lavaan.ugent.be/tutorial/mediation.html)
+
+# Appendix: Reproducibility and Publication Links
+
+- [GH Repo](https://github.com/itsnik1/IC-Case-31)
+- [Published Page](https://itsnik1.github.io/IC-Case-31/SEM.html)
+
+```{r}
+#| label: session
+tibble(Component = c("R", "haven", "dplyr", "tidyr", "lavaan", "knitr"),
+       Version = c(as.character(getRversion()),
+                   vapply(c("haven", "dplyr", "tidyr", "lavaan", "knitr"),
+                          function(x) as.character(packageVersion(x)), character(1)))) |>
+  kable()
+```

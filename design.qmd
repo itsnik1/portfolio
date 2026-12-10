@@ -1,0 +1,28 @@
+---
+title: "Design"
+description: "Playing card and tour merchandise designs by Nikolas Sahami for Sirius Travel."
+page-layout: full
+---
+
+## Sirius Travel playing cards
+
+I designed this astronomy-themed deck for Sirius Travel. It’s sold as tour merchandise. These are six pieces of the final card artwork.
+
+<div class="deck-gallery">
+<img src="assets/card-1.jpg" alt="Sirius Travel playing card artwork, sample 1" loading="lazy">
+<img src="assets/card-11.jpg" alt="Sirius Travel playing card artwork, sample 2" loading="lazy">
+<img src="assets/card-24.jpg" alt="Sirius Travel playing card artwork, sample 3" loading="lazy">
+<img src="assets/card-37.jpg" alt="Sirius Travel playing card artwork, sample 4" loading="lazy">
+<img src="assets/card-51.jpg" alt="Sirius Travel playing card artwork, sample 5" loading="lazy">
+<img src="assets/card-55.jpg" alt="Sirius Travel playing card artwork, sample 6" loading="lazy">
+</div>
+
+[See the playing card project on Adobe Portfolio →](https://niksahami.myportfolio.com/playing-cards)
+
+## Tour shirts
+
+I also design wearable merchandise for Sirius Travel. The Iceland shirt is part of my 2026 tour shirt work.
+
+![Front of the Iceland tour shirt design](assets/iceland-shirt.jpg){.shirt-image}
+
+[See the 2026 tour shirts on Adobe Portfolio →](https://niksahami.myportfolio.com/tour-shirts)

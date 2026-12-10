@@ -1,0 +1,64 @@
+---
+title: "What shapes member ratings?"
+subtitle: "Employees Federal Credit Union · Case 31"
+author: "Nikolas Sahami"
+format:
+  revealjs:
+    theme: [simple, presentation.scss]
+    slide-number: c/t
+    minimal: true
+    progress: true
+    transition: fade
+    center: false
+    title-slide-attributes:
+      data-background-color: "#193a30"
+---
+
+## What I wanted to know
+
+Could members’ ratings of staff and service operations help explain their overall rating of the credit union?
+
+- **128** survey records in the supplied SPSS file
+- **Outcome:** overall rating from very poor to excellent
+- **Audience:** managers deciding where to look for service improvements
+
+::: {.notes}
+I started with the overall member rating, then looked at which parts of the service experience were associated with it.
+:::
+
+## I checked the measures first
+
+The four employee items worked well together. Eight operational items covered more varied experiences, from statements to loan processing.
+
+| Model | Robust CFI | SRMR |
+|---|---:|---:|
+| Combined operational measure | .805 | .080 |
+| Four individual service items | .956 | .037 |
+
+The second model showed better fit on these two measures. Both models produced an estimation warning.
+
+::: {.notes}
+I started with a combined model, but because the operations items did not work well as one measure, I tested the four service ratings individually in an alternative model. These models use different observed variables, so the table describes the fit rather than testing a nested comparison.
+:::
+
+## Employee ratings and loan speed stood out
+
+![](assets/case31-results.png){fig-alt="Employee ratings had a standardized coefficient of .441. Prompt loan processing had a standardized coefficient of .186." width=100%}
+
+::: {.notes}
+Employee ratings had the strongest positive association with overall ratings. Of the four separate operational items, prompt loan processing was the only one that met the .05 significance threshold.
+:::
+
+## Where I’d look next
+
+- Ask members about their interactions with employees.
+- Review where delays happen in loan processing.
+- Test whether these patterns hold in a new sample.
+
+A one-time survey can identify associations. Follow-up research can test whether service changes improve ratings.
+
+[Back to the portfolio and report](case-study.html)
+
+::: {.notes}
+I see the results as a way to prioritize follow-up research. The file has 128 records and the survey was taken at one point in time.
+:::

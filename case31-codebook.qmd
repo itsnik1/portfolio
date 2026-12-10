@@ -1,0 +1,26 @@
+---
+title: "Credit Union Survey Codebook"
+description: "Variable definitions and recoding rules used in the Employees Federal Credit Union Case 31 analysis."
+---
+
+The codebook documents the fields used in the IBM 6500 analysis of **Case 31, Employees Federal Credit Union**. Each row is a member survey record. The supplied SPSS file had 128 records. Unanswered items were retained as missing.
+
+| Source field | Analysis field | Meaning and coding | Model role |
+|---|---|---|---|
+| q3 | q3 | Employee courtesy, 1–5 | Staff indicator |
+| q4 | q4 | Employee helpfulness, 1–5 | Staff indicator |
+| q5 | q5 | Employee professionalism, 1–5 | Staff indicator |
+| q6 | q6 | Employee availability, 1–5 | Staff indicator |
+| q9 | q9r | Statement frequency, reverse coded as 6 − q9 | Operations indicator |
+| q10 | q10r | Statement accuracy, reverse coded as 5 − q10 | Operations indicator |
+| q11 | q11_yes | Statement clarity, yes = 1, no = 0 | Operations indicator |
+| q12 | q12_yes | Account confidentiality, yes = 1, no = 0 | Operations indicator |
+| q27 | loan_status | Current borrower = 1, other members = 0 | Control |
+| q31 | q31 | Financial confidentiality, 1–5 | Operations indicator / separate predictor |
+| q32 | q32 | Prompt loan processing, 1–5 | Operations indicator / separate predictor |
+| q33 | q33 | Service adequacy, 1–5 | Operations indicator / separate predictor |
+| q34 | q34 | Loan application simplicity, 1–5 | Operations indicator / separate predictor |
+| q37 | q37r | Overall rating, 6 − q37, with 1 = very poor and 5 = excellent | Outcome |
+| q38 | residence | Headquarters area = 1, elsewhere = 0 | Control |
+
+The R source verifies the improved-direction recodes against the supplied data. It checks the observed ranges before fitting models and uses full-information maximum likelihood for missing values. See the [full HTML report](assets/case31-full-report.html) for the exact model formulas and the preparation code.
