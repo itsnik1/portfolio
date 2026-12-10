@@ -11,11 +11,26 @@ With an eclipse tour, the hardest thing to explain is what it feels like when th
 
 I used the same line across ads for the northern lights, Easter Island, and a total solar eclipse. I adapted the visuals and copy to each destination and prepared square, vertical, and horizontal versions. The eclipse copy described the experience of totality and pointed readers to upcoming tours.
 
-![One horizontal campaign creative promoting Sirius Travel’s total solar eclipse tours](assets/eclipse-ad.jpg)
 
-### Experience Wonder postcard
+```{=html}
+<div class="proofs campaign">
+<figure><a href="assets/eclipse-ad.jpg"><img loading="lazy" src="assets/eclipse-ad.jpg" alt="Sirius Travel eclipse campaign ad"></a><figcaption>Total solar eclipse</figcaption></figure>
+<figure><a href="assets/northern-lights.jpg"><img loading="lazy" src="assets/northern-lights.jpg" alt="Northern lights creative from the same Sirius Travel campaign"></a><figcaption>Northern lights</figcaption></figure>
+<figure><a href="assets/easter-island.jpg"><img loading="lazy" src="assets/easter-island.jpg" alt="Easter Island creative from the same Sirius Travel campaign"></a><figcaption>Easter Island</figcaption></figure>
+</div>
+```
 
-I designed this postcard for the Experience Wonder campaign. My other merchandise work includes the [Sirius Travel playing cards](design.qmd#sirius-travel-playing-cards).
+### Experience Wonder
+
+For this series, I kept the campaign name across the ads and changed the destination. Here are the horizontal versions for Spain, Iceland, and Egypt. I also used Experience Wonder in print, including the postcard below.
+
+```{=html}
+<div class="proofs campaign">
+<figure><a href="assets/wonder-spain.jpg"><img loading="lazy" src="assets/wonder-spain.jpg" alt="Experience Wonder ad for Spain"></a><figcaption>Spain</figcaption></figure>
+<figure><a href="assets/wonder-iceland.jpg"><img loading="lazy" src="assets/wonder-iceland.jpg" alt="Experience Wonder ad for Iceland"></a><figcaption>Iceland</figcaption></figure>
+<figure><a href="assets/wonder-egypt.jpg"><img loading="lazy" src="assets/wonder-egypt.jpg" alt="Experience Wonder ad for Egypt"></a><figcaption>Egypt</figcaption></figure>
+</div>
+```
 
 ![Front of the Sirius Travel Experience Wonder postcard](assets/wonder-postcard.jpg)
 
